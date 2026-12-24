@@ -1,0 +1,20 @@
+/* Perbaikan tampilan HP (html.mob) dan tray kartu */
+
+@media(max-width:760px){body>*{flex-shrink:0}}html.mob body>*{flex-shrink:0}
+@media(max-width:760px){#hd button{padding:7px 12px;font-size:13px}.bs button{font-size:15px;padding:10px 16px}#zm .bs button{font-size:17px;padding:12px 22px}.zc .card{font-size:min(calc(100*var(--vw)/13),calc(100*var(--vh)/23))}}
+html.mob #hd button{padding:7px 12px;font-size:13px}html.mob .bs button{font-size:15px;padding:10px 16px}html.mob #zm .bs button{font-size:17px;padding:12px 22px}html.mob .zc .card{font-size:min(calc(100*var(--vw)/13),calc(100*var(--vh)/23))}
+
+@keyframes bnc{0%{transform:scale(1)}55%{transform:translateY(-16px) scale(1.2)}100%{transform:translateY(-10px) scale(1.12)}}
+@media(max-width:760px){
+#tray{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;align-items:flex-start;scroll-snap-type:x proximity;padding:26px 4px 12px;gap:8px}
+.tc{flex:none;scroll-snap-align:center}.tc .card{font-size:calc(2.9*var(--vw))}
+.tc.pk.sel,.tc.pk.sel:hover,.tc.sel{transform:translateY(-8px);z-index:9;outline:3px solid #fff;box-shadow:0 0 14px #ffb02e;animation:none}
+.sp b{font-size:11px}.sp .pr{font-size:22px}.sp .ic{width:16px;height:16px}
+#hd{font-size:13px}#bk{font-size:14px}.pp{font-size:13px}
+.zc .card{font-size:min(calc(100*var(--vw)/17),calc(100*var(--vh)/28))}
+}
+html.mob #tray{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;align-items:flex-start;scroll-snap-type:x proximity;padding:26px 4px 12px;gap:8px}html.mob .tc{flex:none;scroll-snap-align:center}html.mob .tc .card{font-size:calc(2.9*var(--vw))}html.mob .tc.pk.sel,html.mob .tc.pk.sel:hover,html.mob .tc.sel{transform:translateY(-8px);z-index:9;outline:3px solid #fff;box-shadow:0 0 14px #ffb02e;animation:none}html.mob .sp b{font-size:11px}html.mob .sp .pr{font-size:22px}html.mob .sp .ic{width:16px;height:16px}html.mob #hd{font-size:13px}html.mob #bk{font-size:14px}html.mob .pp{font-size:13px}html.mob .zc .card{font-size:min(calc(100*var(--vw)/17),calc(100*var(--vh)/28))}
+
+@keyframes tms{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media(max-width:760px){.cd{animation:none!important}.bp{display:none}#bgf,.mbg{-webkit-mask-image:none;mask-image:none}.tc.pk{animation:none}#su h1{animation:none}.tm i{width:100%;transform-origin:left;animation-name:tms}}
+html.mob .cd{animation:none!important}html.mob .bp{display:none}html.mob #bgf,html.mob .mbg{-webkit-mask-image:none;mask-image:none}html.mob .tc.pk{animation:none}html.mob #su h1{animation:none}html.mob .tm i{width:100%;transform-origin:left;animation-name:tms}

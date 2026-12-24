@@ -1,0 +1,22 @@
+/* Avatar bank beranimasi + penanda AFK */
+
+#bav{flex:none;width:92px;height:92px;border-radius:20px;background:radial-gradient(circle at 50% 25%,#ffffff55,#ffffff14);border:2px solid #ffffff66;overflow:hidden;--m:0;--hr:0deg;--l1:8deg;--l2:-62deg;--r1:-8deg;--r2:62deg}
+#bav svg{width:100%;height:100%;display:block}
+#vb{animation:br 3.2s ease-in-out infinite alternate}@keyframes br{to{transform:translateY(-1.2px)}}
+#vh{transform-box:view-box;transform-origin:50px 62px;transform:translateY(calc(var(--m)*-1px)) rotate(var(--hr))}
+#vl,#vr,#vlf,#vrf{transform-box:view-box;transition:transform .4s cubic-bezier(.34,1.5,.64,1)}
+#vl{transform-origin:33px 76px;transform:rotate(var(--l1))}#vlf{transform-origin:33px 90px;transform:rotate(var(--l2))}
+#vr{transform-origin:67px 76px;transform:rotate(var(--r1))}#vrf{transform-origin:67px 90px;transform:rotate(var(--r2))}
+#be,#bbl,#bbr{transform-box:fill-box;transform-origin:center;transition:transform .2s}#bav.bl #be{transform:scaleY(.1)}
+#bav.h #bbl,#bav.h #bbr{transform:translateY(-2.5px)}#bav.s #bbl{transform:rotate(12deg)}#bav.s #bbr{transform:rotate(-12deg)}
+#vcoin{opacity:0;transition:opacity .2s}
+#bav[data-p=wave]{--r1:-150deg}#bav[data-p=wave] #vrf{animation:wv .45s ease-in-out infinite alternate}@keyframes wv{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
+#bav[data-p=deal]{--l1:35deg;--l2:60deg;--r1:-35deg;--r2:-60deg}#bav[data-p=deal] #vlf{animation:fa .4s ease-in-out infinite alternate}#bav[data-p=deal] #vrf{animation:fb .4s ease-in-out .2s infinite alternate}@keyframes fa{from{transform:rotate(45deg)}to{transform:rotate(78deg)}}@keyframes fb{from{transform:rotate(-45deg)}to{transform:rotate(-78deg)}}
+#bav[data-p=point]{--r1:-50deg;--r2:-40deg}
+#bav[data-p=cheer]{--l1:150deg;--l2:-20deg;--r1:-150deg;--r2:20deg}#bav[data-p=cheer] #vb{animation:bn .35s ease-in-out infinite alternate}@keyframes bn{to{transform:translateY(-4px)}}
+#bav[data-p=shrug]{--l1:30deg;--l2:50deg;--r1:-30deg;--r2:-50deg}#bav[data-p=count]{--r1:-35deg;--r2:-55deg}#bav[data-p=count] #vcoin{opacity:1}
+#bav.bL:not([data-p]) #vl{animation:bt1 .5s}#bav.bR:not([data-p]) #vr{animation:bt2 .5s}@keyframes bt1{40%{transform:rotate(-18deg)}}@keyframes bt2{40%{transform:rotate(18deg)}}
+.afk{position:absolute;left:3px;bottom:2px;z-index:2;background:#e11d48;color:#fff;font-size:9px;font-weight:800;border-radius:8px;padding:0 4px;line-height:13px;box-shadow:0 1px 3px #0008;animation:zz 1.6s ease-in-out infinite}@keyframes zz{50%{transform:translateY(-2px)}}
+.pp.af .av{filter:grayscale(.8);opacity:.7}.pp.af{outline:2px dashed #e11d4888;outline-offset:-2px}
+@media(max-width:760px){#bav{width:66px;height:66px;border-radius:16px}}html.mob #bav{width:66px;height:66px;border-radius:16px}
+
