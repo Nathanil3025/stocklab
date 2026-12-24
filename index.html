@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="js/00-boot.js?v=1"></script>
+<title>StockLab Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css?v=1">
+<link rel="stylesheet" href="css/layout.css?v=1">
+<link rel="stylesheet" href="css/lobby.css?v=1">
+<link rel="stylesheet" href="css/mobile.css?v=1">
+<link rel="stylesheet" href="css/bank-avatar.css?v=1">
+<link rel="stylesheet" href="css/effects.css?v=1">
+</head><body>
+<div id="su"></div>
+<div id="hd"><b>StockLab</b><span id="ph"></span><span id="ut"></span><button onclick="snd=!snd;this.textContent=snd?'🔊':'🔇';speechSynthesis.cancel();stopA()">🔊</button><button id="pb" onclick="pauseT()">⏸ Pause</button>
+<details><summary>📖 Aturan</summary>I. BIDDING: buka kartu aksi 2x jumlah pemain; tiap pemain mengisi koin rahasia (min 1), urutan dari koin terbanyak, koin disetor ke Bank. II. AKSI: bergantian ambil 1 kartu; Simpan = jadi saham, Aktifkan = efek jalan lalu kartu dibuang. III. JUAL: sesuai urutan, jual satu jenis saham sebanyak yang diinginkan. IV. EKONOMI: buka kartu ekonomi teratas tiap sektor, jalankan efeknya. INFO BURSA: lihat kartu ekonomi teratas 2 sektor, dapat 2 koin. RUMOR: maks 2x naik/turun 1 saham 1 poin (tanpa crash/split). QUICKBUY: ambil &amp; simpan 2 kartu saham, giliran langsung berakhir. TRADING FEE: bayar 1 koin per saham sektor itu (termasuk kartu ini); aktifkan = langsung jual sahamnya. AKUISISI: ambil 1 saham pemain lain (bukan Reksadana) bila saham Anda di sektor itu lebih banyak/sama; ia dapat koin setengah harga. Kartu Utang: +10 koin kapan saja, -13 di akhir.</details></div>
+<div id="bank"><div id="bav"><svg viewBox="0 0 100 100"><g id="vb"><path d="M25 40Q23 7 50 7Q77 7 75 40L73.5 80Q62 83 50 80Q38 83 26.5 80Z" fill="#3b2250"/><path d="M31 100L31.5 83Q30 73 38 70.5Q50 68 62 70.5Q70 73 68.5 83L69 100Z" fill="#6a4bb5"/><path d="M41 70L50 86L59 70Z" fill="#fff"/><circle cx="56" cy="81" r="2.2" fill="#ffc83a"/><rect x="45" y="56" width="10" height="15" rx="5" fill="#e8b48a"/><circle cx="33" cy="76" r="5" fill="#6a4bb5"/><circle cx="67" cy="76" r="5" fill="#6a4bb5"/><g id="vl"><line x1="33" y1="76" x2="33" y2="90" stroke="#573a9b" stroke-width="6.4" stroke-linecap="round"/><g id="vlf"><line x1="33" y1="90" x2="33" y2="98" stroke="#573a9b" stroke-width="5.6" stroke-linecap="round"/><line x1="30.1" y1="98.4" x2="35.9" y2="98.4" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="36.0" cy="101.8" rx="1.4" ry="2.3" fill="#f6c9a0" transform="rotate(-25 36.0 101.8)"/><circle cx="33" cy="103.4" r="3.9" fill="#f6c9a0"/></g></g><g id="vr"><line x1="67" y1="76" x2="67" y2="90" stroke="#573a9b" stroke-width="6.4" stroke-linecap="round"/><g id="vrf"><line x1="67" y1="90" x2="67" y2="98" stroke="#573a9b" stroke-width="5.6" stroke-linecap="round"/><line x1="64.1" y1="98.4" x2="69.9" y2="98.4" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="64.0" cy="101.8" rx="1.4" ry="2.3" fill="#f6c9a0" transform="rotate(25 64.0 101.8)"/><circle cx="67" cy="103.4" r="3.9" fill="#f6c9a0"/><g id="vcoin"><circle cx="67" cy="100" r="3.3" fill="#ffc83a" stroke="#e0a000" stroke-width="1"/></g></g></g><g id="vh"><ellipse cx="50" cy="40" rx="19" ry="23" fill="#f6c9a0"/><g id="be"><ellipse cx="41" cy="42" rx="4.6" ry="5.4" fill="#fff"/><circle cx="41" cy="42.5" r="3.3" fill="#4a2d7a"/><circle cx="41" cy="42.5" r="1.7" fill="#1b0f2e"/><circle cx="42.1" cy="40.9" r="1" fill="#fff"/><ellipse cx="59" cy="42" rx="4.6" ry="5.4" fill="#fff"/><circle cx="59" cy="42.5" r="3.3" fill="#4a2d7a"/><circle cx="59" cy="42.5" r="1.7" fill="#1b0f2e"/><circle cx="60.1" cy="40.9" r="1" fill="#fff"/><path d="M35.5 38Q41 34.8 46.5 38M53.5 38Q59 34.8 64.5 38" stroke="#2a1638" stroke-width="1.6" fill="none" stroke-linecap="round"/></g><path id="bbl" d="M34 32Q41 29 48 32" stroke="#3b2250" stroke-width="1.9" fill="none" stroke-linecap="round"/><path id="bbr" d="M52 32Q59 29 66 32" stroke="#3b2250" stroke-width="1.9" fill="none" stroke-linecap="round"/><path d="M50 46Q48.5 50 51 50" stroke="#d99a72" fill="none" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="35.5" cy="51" rx="3.4" ry="2.4" fill="#f08a8a" opacity=".45"/><ellipse cx="64.5" cy="51" rx="3.4" ry="2.4" fill="#f08a8a" opacity=".45"/><path id="bm" d="" fill="#8a2433" stroke="#b03a48" stroke-width="1.1" stroke-linejoin="round"/><path d="M29 36Q31 12 50 13Q69 12 71 36Q62 22 50 25Q38 22 29 36Z" fill="#3b2250"/><path d="M29 34Q25 54 29 66Q33 52 33 36Z" fill="#3b2250"/><path d="M71 34Q75 54 71 66Q67 52 67 36Z" fill="#3b2250"/><path d="M32 22Q50 10 68 22" stroke="#ff7ab6" stroke-width="3" fill="none" stroke-linecap="round"/></g></g></svg></div><div id="bk">Selamat datang di StockLab!</div></div>
+<div id="bd"></div><div id="tray"></div><div id="side"><div id="pl"></div><div id="ctl"></div></div><div id="pd"></div><div id="zm" onclick="if(event.target===this)this.style.display='none'"></div><div id="ovp"><h1>⏸ Permainan dijeda</h1><button onclick="pauseT()">▶ Lanjutkan</button><button class="db" onclick="location.reload()">🚪 Keluar ke menu</button></div>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.3.5/dist/mqtt.min.js"></script>
+<script src="audio/index.js?v=1"></script>
+<script src="js/01-data.js?v=1"></script>
+<script src="js/02-state.js?v=1"></script>
+<script src="js/03-audio.js?v=1"></script>
+<script src="js/04-ui.js?v=1"></script>
+<script src="js/05-bots.js?v=1"></script>
+<script src="js/06-flow.js?v=1"></script>
+<script src="js/07-setup.js?v=1"></script>
+<script src="js/08-online.js?v=1"></script>
+<script src="js/09-sfx.js?v=1"></script>
+<script src="js/10-bank-avatar.js?v=1"></script>
+<script src="js/11-session.js?v=1"></script>
+<script src="js/12-fx.js?v=1"></script>
+<script src="js/13-competitive.js?v=1"></script>
+<script src="js/14-voice-queue.js?v=1"></script>
+<script src="js/15-timer-worker.js?v=1"></script>
+<script src="js/16-voice-timing.js?v=1"></script>
+<script src="js/17-main.js?v=1"></script>
+</body></html>
