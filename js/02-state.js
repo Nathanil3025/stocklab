@@ -1,0 +1,16 @@
+/* 02-state.js - Status game, suara TTS cadangan, zoom/tap kartu */
+let P=[],ord=[],pos=[],price=[],eco=[],rev=[],tray=[],deck=[],debt=6,cur=-1,rd=0,snd=true,pickCb=null,fn=null,shown=0,hl=-1,paused=false,np=3,nh=1;
+const pc=s=>s==4?Math.floor((price[pos[1]]+price[pos[3]])/2):price[s];
+function setPrice(s,v){price[s]=v;board();const e=$('#sp'+s);e&&e.classList.add('pop')}
+const hi=i=>{cur=i;render()},ph=t=>$('#ph').textContent=`Ronde ${rd}/6 · ${t}`;
+const PR=[[/quickbuy/gi,'kuik bai'],[/trading fee/gi,'treding fii'],[/extra fee/gi,'ekstra fii'],[/tax amnesty/gi,'teks amnesti'],[/world oil regulation/gi,'werld oil regyuleisyen'],[/buyback/gi,'bai bek'],[/bidding/gi,'biding'],[/stock split/gi,'stok split'],[/stock crash/gi,'stok kres'],[/\bcrash\b/gi,'kres'],[/\bboom\b/gi,'bum'],[/sideways/gi,'saidwes'],[/stocklab/gi,'stok lab']],sp=t=>PR.reduce((a,[r,w])=>a.replace(r,w),t);
+let vn='';const IDV=()=>speechSynthesis.getVoices().filter(v=>/^(id|in)[-_]/i.test(v.lang)),bestV=()=>{const a=IDV();return speechSynthesis.getVoices().find(v=>v.name===vn)||a.find(v=>/natural|online/i.test(v.name))||a.find(v=>/google/i.test(v.name))||a[0]};
+function vl(){const s=$('#vs');if(!s)return;const all=speechSynthesis.getVoices(),a=[...IDV(),...all.filter(v=>!IDV().includes(v))],b=bestV();s.innerHTML=a.length?a.map(v=>`<option value="${v.name}" ${v===b?'selected':''}>${v.name} (${v.lang})</option>`).join(''):'<option>Suara bawaan</option>'}
+const bestE=()=>{const a=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));return a.find(v=>/natural|online/i.test(v.name))||a.find(v=>/google/i.test(v.name))||a.find(v=>/en[-_]US/i.test(v.lang))||a[0]},ENW='hold|quickbuy|trading fee|extra fee|tax amnesty|world oil regulation|buyback|bidding|stock split|stock crash|crash|boom|sideways|stocklab',ENS=new RegExp('('+ENW+')','i'),ENT=new RegExp('^('+ENW+')$','i');
+try{speechSynthesis.onvoiceschanged=vl;vl()}catch(e){}
+function zm(h,ok){const z=$('#zm');z.innerHTML='<div class="zc">'+h+'</div><div class="bs">'+(ok?'<button id="zok">✔ Ambil kartu ini</button>':'')+'<button class="db" id="zx">Tutup</button></div>';z.style.display='flex';$('#zx').onclick=()=>z.style.display='none';if(ok)$('#zok').onclick=()=>{z.style.display='none';ok()}}
+let selI=-1;
+function tapC(i){if(!pickCb)return;if(!matchMedia('(hover:none)').matches)return pickCb(i);selI=i;tr();cbar(i);{const e=document.querySelectorAll('#tray .tc')[i];e&&e.animate&&e.animate([{transform:'translateY(0)'},{transform:'translateY(-16px)'},{transform:'translateY(-8px)'}],{duration:320,easing:'ease-out'})}}
+function cbar(i){const c=tray[i],bs=ctl.querySelector('.bs');if(!c||!bs)return;ctl.querySelectorAll('.cb').forEach(e=>e.remove());const p=document.createElement('p');p.className='ex cb';p.textContent=AX[c[0]];bs.before(p);const ok=document.createElement('button'),no=document.createElement('button');ok.className='cb';ok.textContent='✔ Ambil kartu ini';ok.onclick=()=>pickCb&&pickCb(i);no.className='cb db';no.textContent='Batal';no.onclick=()=>{selI=-1;tr();ctl.querySelectorAll('.cb').forEach(e=>e.remove())};bs.prepend(no);bs.prepend(ok)}
+$('#bd').onclick=e=>{const c=e.target.closest('.card');if(c&&!c.classList.contains('back'))zm(c.outerHTML)};
+const normJ=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();

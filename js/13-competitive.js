@@ -1,0 +1,24 @@
+/* 13-competitive.js - Mode kompetitif */
+/* ===== MODE KOMPETITIF ===== */
+/* Mode Kompetitif: false = semua kursi pemain wajib diisi pemain sungguhan (tanpa bot). true = hanya untuk uji coba sendirian. */
+const COMP_ALLOW_BOTS=false;
+let COMP=false,LOG=[],askTO=0;const eh=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const wcH=n=>'<span class="wcd">'+(n>=3?'<i class="r">'+n+'</i>':'<i></i>'.repeat(n))+'</span>';
+const svE=document.createElement('div');svE.id='svb';svE.innerHTML='<button id="svp" onclick="svPause()">⏸ Jeda</button><button onclick="lgT()">📜 Log</button>';document.body.append(svE);
+const lgE=document.createElement('div');lgE.id='lgp';lgE.innerHTML='<h3><span>📜 Log permainan</span><button onclick="lgT()">✕</button></h3><div id="lgl"></div>';document.body.append(lgE);
+const svPause=()=>NET&&NET.mode=='host'?setPz(!paused,NET.hn||'Host'):netH({t:'pz',v:paused?0:1}),lgT=()=>{lgE.classList.toggle('on');lgR()};
+function lgR(){if(!lgE.classList.contains('on'))return;const l=$('#lgl'),nb=l.scrollTop+l.clientHeight>=l.scrollHeight-30;l.innerHTML=LOG.map(e=>`<div class="${/peringatan/.test(e.t)?'w':/dijeda|dilanjutkan/.test(e.t)?'z':''}"><small>${new Date(e.ts).toTimeString().slice(0,8)} · R${e.r||0} ${eh(e.f||'')}</small>${eh(e.t)}</div>`).join('');if(nb)l.scrollTop=l.scrollHeight}
+function logAdd(t){const e={r:rd,f:($('#ph').textContent.split('·')[1]||'').trim(),t:String(t),ts:Date.now()};LOG.push(e);if(LOG.length>500)LOG.shift();if(NET&&NET.mode=='host')(NET.sv||[]).forEach(s=>{if(s.id!='H')netTo(s.id,{t:'lg',e})})}
+function warn(p){p.warn=(p.warn||0)+1;$('#bk').textContent='⚠️ '+p.n+' tidak merespons: kartu peringatan #'+p.warn+'.';logAdd('⚠️ Kartu peringatan #'+p.warn+' untuk '+dn(p)+' (tidak merespons)');sfx('bonk');render()}
+function svSend(id){if(id=='H')return;netTo(id,{t:'go',seat:-1,comp:1});netTo(id,{t:'lgs',l:LOG.slice(-200)});syncSoon()}
+function setPz(v,by){if(paused!==v)pauseT();$('#ovp h1').textContent=v?'⏸ Dijeda oleh '+by:'⏸ Permainan dijeda';{const b=$('#svp');if(b)b.textContent=paused?'▶ Lanjutkan':'⏸ Jeda'}logAdd((v?'⏸ Permainan dijeda oleh ':'▶ Permainan dilanjutkan oleh ')+by);netB({t:'pz',v:v?1:0,by})}
+function pzSet(v,by){if(paused!==v)pauseT();if(by)$('#ovp h1').textContent='⏸ Dijeda oleh '+by;const b=$('#svp');if(b)b.textContent=paused?'▶ Lanjutkan':'⏸ Jeda'}
+function mkC(){OV.v='mk';OV.cmax=OV.cmax||4;shell(`<h1>🏆 Ruangan Kompetitif</h1><p>Saya sebagai</p><div class="bs"><button class="${OV.hrole!='sv'?'sel':''}" onclick="OV.hrole='pl';mkS()">🎮 Pemain</button><button class="${OV.hrole=='sv'?'sel':''}" onclick="OV.hrole='sv';mkS()">🕵️ Pengawas</button></div><p>Jumlah pemain</p><div class="bs">${[2,3,4,5,6].map(n=>`<button class="${n==OV.cmax?'sel':''}" onclick="OV.cmax=${n};mkS()">${n}</button>`).join('')}</div><div class="bs"><button class="${OV.pub?'sel':''}" onclick="OV.pub=!OV.pub;mkS()">${OV.pub?'🌍 Publik':'🔒 Privat'}</button></div><div class="err" id="er"></div><button class="go" id="bt" onclick="OV.max=OV.cmax;OV.fill=COMP_ALLOW_BOTS;mkRoom()">Buat</button><button class="gh2" onclick="onl()">‹ Kembali</button>`)}
+function lobX(){const N=NET;if(!N||!N.comp)return;const h1=document.querySelector('#su h1');h1&&(h1.textContent='🏆 Kompetitif');const pl=document.querySelector('.pl2');if(pl){const s=N.sv||[];pl.insertAdjacentHTML('afterend',`<p>🕵️ Pengawas (${s.length}/3, opsional)</p><div class="pl2 svl">${s.map(x=>`<div><span class="av ph">🕵️</span><b>${esc(x.nick)}</b>${x.id=='H'?'<small>👑 Host</small>':''}${x.id==N.id?'<small>(kamu)</small>':''}</div>`).join('')}${Array.from({length:3-s.length},()=>'<div style="opacity:.4">…kosong</div>').join('')}</div>`)}
+const go=document.querySelector('#su .go');if(go&&N.mode=='host'){go.textContent=`▶ Mulai (${N.pl.length}/${N.max})`;go.disabled=N.pl.length<(COMP_ALLOW_BOTS?1:N.max)}
+const pg=document.querySelector('#su .pg');if(pg&&(N.role=='sv'||N.hsv)){pg.previousElementSibling&&pg.previousElementSibling.remove();pg.remove()}}
+function onX(){if(!OV.comp)return;const h1=document.querySelector('#su h1');h1&&(h1.textContent='🏆 Kompetitif');const mo=document.querySelector('.mode');mo&&mo.insertAdjacentHTML('beforebegin',`<p>Gabung sebagai</p><div class="bs"><button class="${OV.role!='sv'?'sel':''}" onclick="OV.role='pl';onl()">🎮 Pemain</button><button class="${OV.role=='sv'?'sel':''}" onclick="OV.role='sv';onl()">🕵️ Pengawas</button></div>`)}
+function modX(){const mo=document.querySelector('.mode');if(!mo)return;const bk=document.querySelector('#su .gh2');bk&&bk.remove();mo.children[1]&&mo.children[1].setAttribute('onclick','OV.comp=false;onl()');mo.insertAdjacentHTML('beforeend','<button onclick="OV.comp=true;onl()">🏆 Kompetitif</button>')}
+{const _m=mkS,_l=lobS,_o=onl,_d=modeS;mkS=function(){OV.comp?mkC():_m()};lobS=function(){_l();lobX()};onl=function(m){_o(m);onX()};modeS=function(){_d();modX()}}
+
+
